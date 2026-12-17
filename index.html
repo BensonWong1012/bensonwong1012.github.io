@@ -75,9 +75,14 @@
     .button-primary { background: var(--blue); color: white; }
     .button-outline { color: var(--blue); background: white; }
     .hero-photo {
-      width: 100%; height: 290px; object-fit: cover; border-radius: 8px;
-      box-shadow: 0 6px 22px rgba(24,48,83,.09);
-      background: #dbe6f2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 70% 40%;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 6px 22px rgba(24,48,83,.09);
     }
 
     /* Section common styles */
