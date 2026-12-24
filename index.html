@@ -18,6 +18,9 @@
       --shadow: 0 8px 24px rgba(24, 48, 83, .07);
     }
 
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    systemTheme.addEventListener('change', applyTheme);
+    
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -157,8 +160,8 @@
     .entry .chip { color: var(--navy); border-color: var(--line); background: var(--white); }
     .entry .result { display: inline-block; padding: 2px 10px; border-radius: 6px; background: #ffedbe; color: #704600; font-weight: 650; font-size: .8rem; }
 
-    .award-list .entry::before { display: none; }
-    .award-list .entry { border-left: 3px solid #cf982d; }
+    .award-list {border-left-color: #cf982d;}
+    .award-list .entry::before {background: #cf982d;}
     #awards .section-title::after { background: #cf982d; }
     @media (min-width: 901px) {
       #contact { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
@@ -378,8 +381,27 @@
 
         <div class="timeline">
           <!-- 貼在這裏：最新的經歷放最上面 -->
-
           <article class="entry">
+            <div class="entry-heading">
+              <h3>Academic Secretary</h3>
+              <span class="entry-date">Apr 2026 – Present</span>
+            </div>
+          
+            <p>CoveS, The Computer Science and Engineering Students' Society, HKUSTSU, Session 2026-2027</p>
+          
+            <ul>
+              <li>Responsible for all academic activities of the society and department affairs</li>
+              <li>Communicate between the CSE department and the society</li>
+              <li>Collaborating with other Executive Committee Members to organize activites</li>
+            </ul>
+          
+            <div class="chips">
+              <span class="chip">Problem Solving</span>
+              <span class="chip">Teamwork</span>
+              <span class="chip">Communication</span>
+            </div>
+          </article>
+          <!---<article class="entry">
             <div class="entry-heading">
               <h3>School Activities</h3>
             </div>
@@ -390,7 +412,7 @@
             </ul>
           </article>
         </div>
-      </section>
+      </section>!--->
 
       <section id="awards" aria-labelledby="awards-title">
         <h2 class="section-title" id="awards-title">Awards</h2>
@@ -407,7 +429,7 @@
           </article>
         </template>
 
-        <div class="award-list">
+        <div class="timeline award-list">
           <!-- 新獎項貼在這裏，最新的放最上面 -->
           <article class="entry">
             <div class="entry-heading">
