@@ -81,12 +81,14 @@
     }
 
     .hero-photo img {
-      position: absolute; width: 175%; max-width: none; height: auto;
-      left: -58%; top: -57%; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
     @media (max-width: 900px) {
-      .hero-photo { aspect-ratio: 4 / 3; }
-      .hero-photo img { width: 200%; left: -78%; top: -49%; }
+    .hero-photo { aspect-ratio: 4 / 3; }
     }
     /* Section common styles */
     section { scroll-margin-top: 82px; }
@@ -284,9 +286,14 @@
             <a class="button button-outline" href="Wong_Ho_Yeung_CV.pdf" download>⬇ &nbsp; Download CV</a>
           </div>
         </div>
-        <div class="hero-photo"><img
-          src="Benson_Wong.png"
-          alt="Benson Wong's Photo"/></div>
+        <div class="hero-photo">
+          <picture>
+            <source media="(max-width: 900px)"
+                    srcset="Benson-mobile.png">
+            <img src="Benson-desktop.png"
+                 alt="Benson Wong">
+          </picture>
+        </div>
       </div>
     </section>
 
