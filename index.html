@@ -427,6 +427,43 @@
     @media (max-width: 460px) {
       .coves-title span { font-size: .82rem; }
     }
+    /* 活動圖卡：保留每張相片的完整構圖，原生橫向滑動。 */
+    #coves-2026 .story-source { justify-content: space-between; }
+    #Experience { min-width: 0; }
+    .photo-post { max-width: 780px; }
+    .story-bar .photo-count { position: absolute; right: 14px; margin: 0; font-variant-numeric: tabular-nums; }
+    .photo-strip {
+      display: flex; width: 100%; aspect-ratio: 3 / 2; background: #080e18;
+      overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain; scrollbar-width: none;
+    }
+    .photo-strip::-webkit-scrollbar { display: none; }
+    .photo-strip:focus-visible { outline-offset: -4px; }
+    .photo-strip img {
+      flex: 0 0 100%; width: 100%; min-width: 0; height: 100%; object-fit: contain;
+      scroll-snap-align: start; scroll-snap-stop: always;
+    }
+    .photo-controls:not([hidden]) {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      background: var(--story-tint); padding: 12px; border-bottom: 1px solid var(--story-border);
+    }
+    .photo-controls .story-action { margin-left: 0; background: var(--story-bg); border: 1px solid var(--story-border); }
+    .photo-controls .story-action:hover { border-color: var(--story-accent); }
+    .photo-thumbs { display: flex; min-width: 0; gap: 10px; }
+    .photo-thumbs button {
+      width: 64px; min-width: 0; aspect-ratio: 3 / 2; padding: 0; border: 0;
+      background: none; border-radius: 5px; cursor: pointer; opacity: .64;
+    }
+    .photo-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+    .photo-thumbs button:is(:hover, :focus-visible, [aria-current]) { opacity: 1; }
+    .photo-thumbs button[aria-current] { box-shadow: 0 0 0 2px var(--story-tint), 0 0 0 4px var(--story-accent); }
+    @media (max-width: 540px) {
+      .entry .photo-post { margin-inline: -14px; }
+      .photo-controls:not([hidden]) { padding: 9px 6px; gap: 9px; }
+      .photo-thumbs { gap: 7px; }
+      .photo-thumbs button { aspect-ratio: 4 / 3; min-height: 26px; }
+      .photo-controls .story-action { width: 34px; height: 34px; }
+    }
   </style>
 </head>
 <body>
@@ -635,6 +672,7 @@
               </a>
               <figcaption class="story-source">
                 <a href="#academic-secretary"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> View experience <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+                <a href="#csess-photos"><svg class="icon" aria-hidden="true"><use href="#i-photo"></use></svg> View photos</a>
               </figcaption>
             </figure>
 
@@ -791,6 +829,51 @@
               <span class="chip">Teamwork</span>
               <span class="chip">Communication</span>
             </div>
+
+            <!-- CSESS：依展示次序排列 photo-strip 裡的 img，縮圖和相片數目會自動更新。 -->
+            <figure class="moment photo-post" id="csess-photos" aria-label="CSESS activities" aria-roledescription="carousel">
+              <div class="story-bar">
+                Experience · CSESS
+                <span class="photo-count" aria-live="polite" aria-atomic="true"></span>
+              </div>
+              <div class="story-author">
+                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
+                <div>
+                  <strong>Benson Wong</strong>
+                  <small>Academic Secretary · CoveS</small>
+                </div>
+                <a class="story-action photo-full" href="images/csess/graduation.webp" target="_blank" rel="noopener noreferrer"
+                   aria-label="Open full-size photo in a new tab" title="Open full-size photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </a>
+              </div>
+              <a class="photo-strip" href="https://csess.su.hkust.edu.hk/" target="_blank" rel="noopener noreferrer"
+                 title="Visit the CSESS website" aria-label="Visit the CSESS website in a new tab">
+                <img src="images/csess/graduation.webp" width="2048" height="1365" loading="lazy" alt="CSE graduation group photo with students holding graduation signs">
+                <img src="images/csess/selfie.jpg" width="1706" height="1279" loading="lazy" alt="Two people smiling for a selfie at a CSESS gathering">
+                <img src="images/csess/barbecue.webp" width="2048" height="937" loading="lazy" alt="Students gathered around an outdoor barbecue at night">
+                <img src="images/csess/dinner.webp" width="1600" height="732" loading="lazy" alt="Students posing around a table at a CSESS dinner">
+              </a>
+              <div class="photo-controls" hidden>
+                <button class="story-action photo-prev" type="button" aria-label="Previous photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                </button>
+                <div class="photo-thumbs"></div>
+                <button class="story-action photo-next" type="button" aria-label="Next photo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+              <figcaption class="story-source">
+                <a href="https://csess.su.hkust.edu.hk/" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>
+                  Visit CSESS website <svg class="icon story-arrow" aria-hidden="true"><use href="#i-out"></use></svg>
+                </a>
+                <output aria-live="polite"></output>
+                <button type="button" class="story-action story-copy" hidden aria-label="Copy CSESS website link" title="Copy CSESS website link">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                </button>
+              </figcaption>
+            </figure>
           </article>
 
           <article class="entry">
@@ -1064,6 +1147,53 @@
       link.replaceWith(preview);
     });
 
+    // 活動相簿：根據相片產生縮圖。滑動、按鍵和按鈕共用同一個捲動位置。
+    document.querySelectorAll('.photo-post').forEach(post => {
+      const strip = post.querySelector('.photo-strip');
+      const photos = [...strip.querySelectorAll('img')];
+      const count = post.querySelector('.photo-count');
+      const full = post.querySelector('.photo-full');
+      const controls = post.querySelector('.photo-controls');
+      const thumbs = post.querySelector('.photo-thumbs');
+      let current = -1;
+
+      function show(index) {
+        const next = (index + photos.length) % photos.length;
+        strip.scrollLeft = next * strip.clientWidth;
+        sync();
+      }
+      function sync() {
+        const index = Math.round(strip.scrollLeft / strip.clientWidth);
+        if (!photos[index] || index === current) return;
+        current = index;
+        full.href = photos[index].src;
+        count.textContent = (index + 1) + ' / ' + photos.length;
+        thumbs.querySelector('[aria-current]')?.removeAttribute('aria-current');
+        thumbs.children[index].setAttribute('aria-current', 'true');
+      }
+      photos.forEach((photo, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Show photo ' + (index + 1) + ': ' + photo.alt);
+        const thumb = photo.cloneNode();
+        thumb.alt = '';
+        button.append(thumb);
+        button.addEventListener('click', () => show(index));
+        thumbs.append(button);
+      });
+      post.querySelector('.photo-prev').addEventListener('click', () => show(current - 1));
+      post.querySelector('.photo-next').addEventListener('click', () => show(current + 1));
+      post.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      });
+      strip.addEventListener('scroll', sync, { passive: true });
+      controls.hidden = photos.length < 2;
+      sync();
+    });
+
     // Instagram 會預留垂直捲軸的寬度。兩種模式維持相同的相片寬度，避免翻頁時錯位。
     function sizePost() {
       const gutter = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
@@ -1072,16 +1202,13 @@
     sizePost();
     window.addEventListener('resize', sizePost);
 
-    // 每張圖卡獨立展開、複製連結，不會重新載入或重置其他輪播。
+    // 每張 Instagram 圖卡可獨立展開，不會重新載入或重置其他輪播。
     document.querySelectorAll('.instagram-post').forEach((story, index) => {
       const expandPost = story.querySelector('.story-expand');
-      const copyPost = story.querySelector('.story-copy');
       const postLink = story.querySelector('.story-source a');
-      const postStatus = story.querySelector('output');
       const stage = story.querySelector('.story-stage');
       stage.id = 'post-media-' + index;
       expandPost.setAttribute('aria-controls', stage.id);
-      let statusTimer;
 
       function setPostExpanded(expanded) {
         story.classList.toggle('photo-view', !expanded);
@@ -1103,7 +1230,14 @@
           setPostExpanded(true);
         }
       });
+    });
 
+    // 各張圖卡分別複製自己的來源連結。
+    document.querySelectorAll('.moment .story-copy').forEach(copyPost => {
+      const source = copyPost.closest('.story-source');
+      const postLink = source.querySelector('a');
+      const postStatus = source.querySelector('output');
+      let statusTimer;
       if (navigator.clipboard?.writeText) {
         copyPost.hidden = false;
         copyPost.addEventListener('click', async () => {
@@ -1112,7 +1246,7 @@
             await navigator.clipboard.writeText(url);
             postStatus.textContent = 'Link copied';
           } catch {
-            window.prompt('Copy this Instagram link', url);
+            window.prompt('Copy this link', url);
           }
           clearTimeout(statusTimer);
           statusTimer = setTimeout(() => { postStatus.textContent = ''; }, 2500);
