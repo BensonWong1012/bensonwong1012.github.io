@@ -72,7 +72,7 @@
       font-weight: 650; font-size: .9rem; transition: transform .2s, box-shadow .2s, background .2s;
     }
     .button:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .button-primary { background: var(--blue); color: white; }
+    .button-primary { color: white; }
     .button-outline { color: var(--blue); background: white; }
     .hero-photo {
       width: 100%; min-width: 0; aspect-ratio: 16 / 9; position: relative; overflow: hidden; border-radius: 8px;
@@ -103,7 +103,6 @@
     .about-panel p { margin: 0 0 18px; font-size: .91rem; color: #526987; }
     .facts { display: flex; flex-wrap: wrap; gap: 10px 18px; color: #526987; font-size: .82rem; }
     .facts span { display: inline-flex; align-items: center; gap: 7px; }
-    .fact-icon { color: #355c8b; font-size: 1rem; }
     .skills-panel { background: var(--panel); padding: 16px 18px; border-radius: 7px; }
     .skills-panel .section-title { font-size: 1.35rem; margin-bottom: 12px; }
     .skill-group { margin: 13px 0 17px; }
@@ -115,7 +114,6 @@
     .quick-link { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .85rem; color: #526987; }
     .quick-link:last-child { border-bottom: 0; }
     .quick-link:hover { color: var(--blue); }
-    .quick-link strong { color: #315784; font-size: 1rem; }
 
     /* Projects and achievements */
     .lower-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 16px 0 26px; }
@@ -162,8 +160,8 @@
     .award-list {border-left-color: #cf982d;}
     .award-list .entry::before {background: #cf982d;}
     #awards .section-title::after { background: #cf982d; }
-    /* 只套用到獎學金的 Featured 貼文。 */
-    .scholar-story {
+    /* Featured 共用樣式 */
+    .moment {
       --story-bg: #fff; --story-fg: #172b46; --story-muted: #53667e;
       --story-border: #d8e3ee; --story-tint: #f4f8fc; --story-accent: #116b73;
       max-width: 640px; margin: 20px auto 6px; overflow: hidden; scroll-margin-top: 88px;
@@ -171,7 +169,7 @@
       background: var(--story-bg); color: var(--story-fg);
       box-shadow: 0 12px 36px rgba(6, 20, 39, .1);
     }
-    body.dark .scholar-story {
+    body.dark .moment {
       --story-bg: #10151f; --story-fg: #f4f7ff; --story-muted: #acb9ce;
       --story-border: #2d3747; --story-tint: #181e2b; --story-accent: #87e5e1;
     }
@@ -190,14 +188,14 @@
     .story-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; transform: scale(2.1); transform-origin: 50% 11%; }
     .story-author strong { display: block; font-size: .98rem; line-height: 1.35; }
     .story-author small { display: block; color: var(--story-muted); font-size: .83rem; line-height: 1.45; }
-    .scholar-story svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .moment .story-action svg, .moment .story-source svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .story-action {
       margin-left: auto; padding: 0; width: 38px; height: 38px; flex: none;
       border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 50%;
     }
     .story-action:not([hidden]) { display: grid; place-items: center; }
     .story-action:hover { color: var(--story-accent); background: var(--story-tint); }
-    .scholar-story :focus-visible { outline: 2px solid var(--story-accent); outline-offset: 2px; }
+    .moment :focus-visible { outline: 2px solid var(--story-accent); outline-offset: 2px; }
 
     /* 相片為 4:5。展開後顯示 Instagram 的帳戶資料和操作列，保留目前相片。 */
     .story-stage { background: #05070b; }
@@ -213,7 +211,7 @@
     .story-source output:empty { display: none; }
     .story-source output:not(:empty) + button { margin-left: 0; }
     @media (max-width: 540px) {
-      .scholar-story { margin-inline: -14px; border-radius: 14px; }
+      .moment { border-radius: 14px; }
       .story-author, .story-source { gap: 8px; padding: 10px; }
       .story-bar { font-size: .7rem; }
       .story-bar::before { left: 10px; width: 7px; height: 7px; box-shadow: 11px 0 #f3be51, 22px 0 #4ec68a; }
@@ -229,9 +227,6 @@
       #contact { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
       #contact .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
       #contact .quick-link { border-bottom: 0; }
-    }
-    @media (min-width: 641px) and (max-width: 800px) {
-      .nav-links { gap: 12px; font-size: .82rem; }
     }
 
     footer { background: #172f55; color: white; }
@@ -252,7 +247,7 @@
     body.dark .site-header { background:rgba(16,26,42,.94); }
     body.dark .hero { background:linear-gradient(115deg,#17263b,#101a2a 70%); }
     body.dark .button-outline, body.dark .chip, body.dark .extra-btn, body.dark .project-card { background:#17263b; color:var(--text); }
-    body.dark :is(.about-panel p, .hero-copy, .eyebrow, .tagline, .facts, .quick-link, .quick-link strong) { color: var(--text); }
+    body.dark :is(.about-panel p, .hero-copy, .eyebrow, .tagline, .facts, .quick-link) { color: var(--text); }
     .contact-banner { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:30px; padding:22px; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
     .contact-banner h2 { margin:0 0 4px; color:var(--navy); font-size:1.2rem; }
     .contact-banner p { margin:0; color:var(--muted); font-size:.9rem; }
@@ -269,17 +264,7 @@
       .lower-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 740px) {
-      .nav { gap: 10px; }
-      .menu-toggle { margin-left: auto; }
       .container { width: min(100% - 28px, 1100px); }
-      .nav { min-height: 60px; }
-      .menu-toggle { display: inline-block; }
-      .nav-links {
-        display: none; position: absolute; left: 0; right: 0; top: 60px; padding: 12px 20px 18px;
-        background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 10px 0; }
       .hero-grid { grid-template-columns: 1fr; padding-top: 28px; gap: 24px; }
 
       .eyebrow { font-size: 1.05rem; }
@@ -294,6 +279,113 @@
       .footer-inner { align-items: flex-start; flex-direction: column; }
       .footer-nav { gap: 12px; }
     }
+    /* 導覽及共用圖標 */
+    .icon {
+      width: 1.18em; height: 1.18em; display: inline-block; flex: none; vertical-align: -.17em;
+      fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .nav-links a { position: relative; white-space: nowrap; font-weight: 550; }
+    .nav-links a.active::after {
+      content: ""; position: absolute; bottom: 9px; inset-inline: 0;
+      margin: auto; width: 22px; height: 3px; border-radius: 3px; background: currentColor;
+    }
+    body:not(.dark) .nav-links a.active { color: #155fc7; }
+    .footer-nav a.active { color: #b7e3ff; text-decoration: underline; text-underline-offset: 4px; }
+    #themeToggle .icon, .menu-toggle .icon, .back-top .icon { width: 19px; height: 19px; }
+    .menu-toggle[aria-expanded="false"] .close-icon, .menu-toggle[aria-expanded="true"] .menu-icon,
+    body.dark .moon-icon, body:not(.dark) .sun-icon { display: none; }
+    .quick-link span, .socials a, .skill-label, .moment-link { display: inline-flex; gap: 9px; align-items: center; }
+    .quick-link span .icon, .facts .icon, .skill-label .icon { color: var(--navy); width: 18px; height: 18px; }
+    .socials a { padding: 6px; }
+    .back-top { display: grid; place-items: center; }
+    .back-top:not(.show) { visibility: hidden; }
+    .button-primary { background: #165fca; border-color: #165fca; }
+    .contact-banner .button { flex-shrink: 0; white-space: nowrap; }
+    #contact, #academic-secretary, #scholarship-award, #coves-2026 { scroll-margin-top: 84px; }
+    .moment-link { font-size: .86rem; font-weight: 600; gap: 6px; color: var(--navy); }
+    .moment-link:hover, .edu-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .entry .moment-link { margin: 8px 12px 0 0; }
+    .entry .result + .moment-link { margin-left: 10px; }
+    @media (min-width: 901px) and (max-width: 1010px) {
+      .nav-links { font-size: .86rem; gap: 15px; }
+    }
+    @media (max-width: 900px) {
+      .nav { min-height: 60px; gap: 10px; }
+      .menu-toggle { display: grid; place-items: center; margin-left: auto; width: 36px; height: 36px; padding: 0; }
+      .nav-links {
+        display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 64px); overflow-y: auto;
+        padding: 10px 16px 14px; gap: 0; align-items: stretch; flex-direction: column; box-shadow: var(--shadow);
+        background: var(--white); border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: .95rem; padding: 10px 16px; border-radius: 7px; }
+      .nav-links a.active { background: var(--panel); }
+      .nav-links a.active::after { inset: 0 auto 0 3px; width: 3px; height: 18px; }
+    }
+    @media (max-width: 640px) {
+      .contact-banner { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px; }
+      .contact-banner .button { width: 100%; }
+      .footer-nav { padding-right: 26px; }
+      .back-top { width: 35px; height: 35px; right: 6px; bottom: 10px; }
+      .entry .result + .moment-link { margin-left: 0; display: flex; width: fit-content; }
+    }
+
+    /* Education */
+    .edu-list { margin: 0; padding: 0; list-style: none; }
+    .edu-list li {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center;
+      column-gap: 18px; padding: 18px 0; position: relative;
+    }
+    .edu-list li:first-child { padding-top: 0; }
+    .edu-list li:last-child { padding-bottom: 0; }
+    .edu-list li:not(:last-child)::after {
+      content: ""; position: absolute; top: 50%; bottom: -50%; left: 23px; width: 2px; background: var(--line);
+    }
+    .edu-icon {
+      z-index: 1; display: grid; place-items: center; width: 48px; height: 48px;
+      color: #1b5ec1; background: #e4efff; border-radius: 15px; box-shadow: 0 0 0 5px var(--white);
+    }
+    .edu-icon .icon { width: 24px; height: 24px; }
+    .edu-list li:nth-child(2) .edu-icon { color: #007366; background: #dcf5ed; }
+    .edu-list li:nth-child(3) .edu-icon { color: #8e5e0d; background: #fff1d4; }
+    body.dark .edu-icon { background: #193561; color: #95c4ff; }
+    body.dark .edu-list li:nth-child(2) .edu-icon { background: #143f40; color: #72e3cb; }
+    body.dark .edu-list li:nth-child(3) .edu-icon { background: #3b3323; color: #ffda88; }
+    .edu-info h3 { margin: 0; line-height: 1.4; font-size: 1.03rem; color: var(--navy); text-wrap: pretty; }
+    .edu-info a .icon { font-size: .8rem; color: var(--muted); }
+    .edu-info p { margin: 3px 0 0; font-size: .92rem; }
+    .edu-date { color: var(--text); font-size: .84rem; font-variant-numeric: tabular-nums; }
+    @media (max-width: 850px) {
+      .edu-list li { grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 5px 14px; padding: 14px 0; }
+      .edu-icon { grid-row: 1 / 3; }
+      .edu-date { grid-column: 2; }
+      .edu-list li:not(:last-child)::after { top: 32px; bottom: -28px; }
+    }
+
+    /* Featured Moments：每行兩張，較窄的屏幕改為一張。 */
+    .moment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .moment-grid .moment { width: 100%; min-width: 0; margin: 0 auto; }
+    .coves-cover { display: block; max-width: none; position: relative; background: #0a2548; color: #fff; }
+    .coves-cover::before { content: ""; display: block; padding-top: min(calc(125% - 2px), 538px); }
+    .coves-cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .coves-title {
+      position: absolute; top: 11%; width: 100%; display: grid; justify-items: center; gap: 8px;
+      text-align: center; color: #fff; line-height: 1.15;
+    }
+    .coves-title strong { font-size: clamp(3.2rem, 7vw, 5rem); letter-spacing: -.06em; line-height: 1.03; }
+    .coves-title span { font-weight: 550; font-size: .92rem; }
+    .moment .story-source a { min-height: 38px; }
+    .moment .story-source a .icon { width: 17px; height: 17px; }
+    .story-author a:hover { text-decoration: underline; }
+    .moment .story-source .story-arrow { width: 15px; height: 15px; }
+    @media (max-width: 840px) {
+      .moment-grid { grid-template-columns: minmax(0, 1fr); }
+      .moment-grid .moment { max-width: 540px; }
+    }
+    @media (max-width: 460px) {
+      .coves-title span { font-size: .82rem; }
+    }
   </style>
 </head>
 <body>
@@ -305,29 +397,54 @@
       document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
       const button = document.getElementById('themeToggle');
       if (button) {
-        button.textContent = isDark ? '☀' : '☾';
         button.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
         button.setAttribute('aria-label', button.title);
       }
     }
     applyTheme(systemTheme.matches);
   </script>
+  <!-- 全站共用的 SVG 圖標。使用時以 <use href="#i-名稱"> 引用。 -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.5A9.4 9.4 0 0 1 10.5 3 9.1 9.1 0 1 0 21 13.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5ZM6 11v5.5c4 3 8 3 12 0V11M22 9v6"/></symbol>
+    <symbol id="i-campus" viewBox="0 0 24 24"><path d="M2 9h20L12 3 2 9ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 4l-4 16"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-7.5 7.5L7 21a2.8 2.8 0 0 1-4-4l6.5-6.5A6 6 0 0 1 17 3l-4 4 4 4Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.3"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-15a3.3 3.3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.19.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.2 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.03 1.13a10.7 10.7 0 0 1 5.5 0c2.1-1.42 3.03-1.13 3.03-1.13.6 1.52.22 2.64.1 2.92a4.3 4.3 0 0 1 1.14 2.96c0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.05v2.94c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><circle cx="7.2" cy="7.5" r="1.25" fill="currentColor" stroke="none"/><path d="M7.2 11v6M11.3 11v6m0-3.5c0-3.7 5.8-4.1 5.8.1V17" stroke-width="2.3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M3.7 19 9 14l3 3 5-6 4 4"/></symbol>
+  </svg>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home">Benson Wong</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-controls="navLinks" aria-expanded="false"><svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"></use></svg><svg class="icon close-icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
       <div class="nav-links" id="navLinks">
-        <a class="active" href="#home">Home</a>
+        <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#featured">Featured</a>
+
         <!---<a href="#projects">Projects</a>--->
         <a href="#skills">Skills</a>
         <a href="#Experience">Experience</a>
         <a href="#awards">Awards</a>
-        
+
         <a href="#contact">Contact</a>
         <!---<a href="test.html">test</a>--->
       </div>
-      <div class="extra-controls"><!---<button class="extra-btn" id="languageToggle" type="button" aria-label="Switch language">中</button>---><button class="extra-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">☾</button></div>
+      <div class="extra-controls"><!---<button class="extra-btn" id="languageToggle" type="button" aria-label="Switch language">中</button>---><button class="extra-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon moon-icon" aria-hidden="true"><use href="#i-moon"></use></svg><svg class="icon sun-icon" aria-hidden="true"><use href="#i-sun"></use></svg></button></div>
     </nav>
   </header>
 
@@ -345,8 +462,8 @@
             impact on society.
           </p>
           <div class="button-row">
-            <!---<a class="button button-primary" href="#projects">⌘ &nbsp; View My Projects</a>--->
-            <a class="button button-outline" href="Wong_Ho_Yeung_CV.pdf" download>⬇ &nbsp; Download CV</a>
+            <!---<a class="button button-primary" href="#projects"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> View My Projects</a>--->
+            <a class="button button-outline" href="Wong_Ho_Yeung_CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download CV</a>
           </div>
         </div>
         <div class="hero-photo">
@@ -372,20 +489,159 @@
             use technology to contribute to society.
           </p>
           <div class="facts">
-            <span><b class="fact-icon">⌖</b> Hong Kong</span>
-            <span><b class="fact-icon">🎓</b> University Student</span>
-            <span><b class="fact-icon">▦</b> Computing</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Hong Kong</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-cap"></use></svg> University Student</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-screen"></use></svg> Computing</span>
           </div>
-          <h3 class="details">Education</h3>
-          <a href="https://cse.hkust.edu.hk/">BEng in Computer Science <br> Hong Kong University of Science and Technology (HKUST CSE)</a> <p>Sep 2025 - Jun 2029 (Expected)</p>
-          <a href="https://www.hkage.edu.hk/">The Hong Kong Academy for Gifted Education (HKAGE)</a> <p>Sep 2024 - Jun 2025</p>
-          <a href="https://www.kyc.edu.hk/tc/index.php">Kau Yan College (KYC)</a> <p>Sep 2019 - Apr 2025</p>
+        </section>
+
+        <section id="education" aria-labelledby="edu-title">
+          <h2 class="section-title" id="edu-title">Education</h2>
+          <ol class="edu-list">
+            <li>
+              <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"></use></svg></span>
+              <div class="edu-info">
+                <h3><a href="https://cse.hkust.edu.hk/">Hong Kong University of Science and Technology (HKUST) <svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a></h3>
+                <p>BEng in Computer Science</p>
+              </div>
+              <span class="edu-date"><time datetime="2025-09">Sep 2025</time> – <time datetime="2029-06">Jun 2029</time> (Expected)</span>
+            </li>
+            <li>
+              <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-campus"></use></svg></span>
+              <div class="edu-info">
+                <h3><a href="https://www.hkage.edu.hk/">The Hong Kong Academy for Gifted Education (HKAGE) <svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a></h3>
+              </div>
+              <span class="edu-date"><time datetime="2024-09">Sep 2024</time> – <time datetime="2025-06">Jun 2025</time></span>
+            </li>
+            <li>
+              <span class="edu-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+              <div class="edu-info">
+                <h3><a href="https://www.kyc.edu.hk/tc/index.php">Kau Yan College (KYC) <svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a></h3>
+              </div>
+              <span class="edu-date"><time datetime="2019-09">Sep 2019</time> – <time datetime="2025-04">Apr 2025</time></span>
+            </li>
+          </ol>
+        </section>
+
+        <section id="featured" aria-labelledby="featured-title">
+          <h2 class="section-title" id="featured-title">Featured Moments</h2>
+          <div class="moment-grid">
+            <!-- 新增活動時可複製這張卡，替換封面及連結。 -->
+            <figure class="moment" id="coves-2026" aria-label="CoveS academic secretary">
+              <div class="story-bar">Featured · Student society</div>
+              <div class="story-author">
+                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
+                <div>
+                  <strong>Benson Wong</strong>
+                  <small>Academic Secretary · 2026–27</small>
+                </div>
+              </div>
+              <a href="#academic-secretary" class="coves-cover" aria-label="CoveS, CSE Students’ Society, HKUSTSU. View my role as Academic Secretary">
+                <svg viewBox="0 0 540 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bay-sky" x2="0" y2="1">
+                      <stop stop-color="#0a2548"/><stop offset=".36" stop-color="#17669c"/>
+                      <stop offset=".63" stop-color="#9edce0"/><stop offset=".72" stop-color="#ffdb9d"/>
+                    </linearGradient>
+                    <linearGradient id="bay-sea" x2=".2" y2="1">
+                      <stop stop-color="#57cccd"/><stop offset=".44" stop-color="#127b9a"/><stop offset="1" stop-color="#092f5a"/>
+                    </linearGradient>
+                    <linearGradient id="bay-sun" x2="0" y2="1">
+                      <stop stop-color="#fffac9"/><stop offset="1" stop-color="#ffaf64"/>
+                    </linearGradient>
+                    <path id="gull" d="M-11 1Q-4-1 0 4Q4-3 11-3Q3-4 0 1Q-4-2-11 1Z"/>
+                    <g id="sail">
+                      <path fill="#122d4a" d="M-37 0H39L26 9h-53Z"/>
+                      <path fill="#fff8de" d="M3-107 2-5h33Q14-41 3-107"/>
+                      <path fill="#f88b58" d="M-1-87V-6h-31Z"/>
+                      <path fill="#ffe4b4" d="M-6-68-11-6h-8Z"/>
+                      <path stroke="#29445c" stroke-width="1.5" d="M1-111V1"/>
+                      <path fill="#ff774b" d="M1-111v8l-18-5Z"/>
+                    </g>
+                  </defs>
+                  <path fill="url(#bay-sky)" d="M0 0h540v540H0z"/>
+                  <circle cx="354" cy="285" r="83" fill="#ffeab6" opacity=".12"/>
+                  <circle cx="354" cy="285" r="67" fill="url(#bay-sun)"/>
+                  <g fill="#fffde9" opacity=".62">
+                    <path d="M0 218h144l-38-6-32 1-27-9-18 3-29-3ZM13 225h170l-49-4-92 2Z"/>
+                    <path d="M540 258H380l39-6h25l59-9 37 2ZM437 267h103v-4Z"/>
+                  </g>
+                  <g fill="#113e64">
+                    <use href="#gull" transform="translate(230 237) rotate(5)"/>
+                    <use href="#gull" transform="translate(202 253) scale(.68)"/>
+                    <use href="#gull" transform="translate(255 258) scale(.56)"/>
+                  </g>
+                  <path fill="#619ea9" d="m0 285 104-22 40 10 50-2 29 16 29 6 37 12 43-13 20 1 32-22 15 1 28-24 43-13 70-25v164H0Z"/>
+                  <path fill="#28688b" d="m0 227 55 18 29-2 76 45 49 16 58 24 52-8 22 1 45-21 29-5 38-20 35 7 52-13v111H0Z"/>
+                  <path fill="#15506e" d="m540 251-34 10-23 25-47 19-33 4-28 19-32 11-47 14h244Z"/>
+                  <path fill="#0b4161" d="m0 257 46 5 53 46 42 6 10 7 40 6 12 12 61 10 21 5H0Z"/>
+                  <path fill="url(#bay-sea)" d="M0 350h540v190H0z"/>
+                  <path fill="#0a354f" d="m540 304-71 24-9 9-25 2-51 20h156ZM0 314l69 16 24 17 70 9 45 15H0Z"/>
+                  <g fill="none" stroke-linecap="round">
+                    <path stroke="#ffecb0" stroke-width="2.5" d="M299 353h81m-63 6h44m-58 6h69m-47 6h21m10 0h15m-59 7h51m-57 11h24m11-5h6m-18 15h30m-25 26h22"/>
+                    <path stroke="#b2e9dd" opacity=".64" stroke-width="2" d="M153 377h71m41-16h20m-99 28h96m-270 0h92m221 19h53m40-25h37m10 0h32m-39 15h63M70 420h55m51 10h63m38-30h26m-277 35h41m252 12h66m36-22h67M210 486h115m-127 0h-28M90 505h90m140-38h74m16 27h81"/>
+                    <path stroke="#052e50" opacity=".43" stroke-width="3" d="M0 405h60m215 22h50m-124 16h28m133-10h47m-355 29h80m123-5h26m-107 38h67m47 11h59m-173 15h170m31-10h85"/>
+                  </g>
+                  <use href="#sail" transform="translate(399 396) scale(.34)"/>
+                  <use href="#sail" transform="translate(148 404) scale(.21)"/>
+                  <use href="#sail" transform="translate(265 453) scale(.98)"/>
+                  <path d="M227 466h74m-63 6h47m-32 6h22" stroke="#a3e4e7" fill="none" stroke-width="2"/>
+                  <path d="m0 419 55 29 27 26 19 7 27 30 46 13 34 16H0ZM540 442l-52 24-39 38-24 5-51 31h166Z" fill="#082746"/>
+                  <path d="m0 452 61 25 25 30 51 33H0ZM540 484l-72 32-25 24h97Z" fill="#061f37"/>
+                </svg>
+                <div class="coves-title">
+                  <strong>CoveS</strong>
+                  <span>CSE Students’ Society, HKUSTSU</span>
+                </div>
+              </a>
+              <figcaption class="story-source">
+                <a href="#academic-secretary"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> View experience <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
+              </figcaption>
+            </figure>
+
+            <!-- 獎學金貼文沿用原來的網址，Awards 內可連回此處。 -->
+            <figure class="moment scholar-story" id="scholarship-2025" aria-label="2025 scholarship presentation">
+              <div class="story-bar">Featured · Scholarship</div>
+              <div class="story-author">
+                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
+                <div>
+                  <strong>Benson Wong</strong>
+                  <small><a href="#scholarship-award">Award ceremony · 2025 <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a></small>
+                </div>
+                <button type="button" class="story-action story-expand" hidden
+                        aria-controls="scholarship-media" aria-expanded="false"
+                        aria-label="Show full Instagram post" title="Show full Instagram post">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="story-stage" id="scholarship-media">
+                <div class="story-window">
+                  <iframe src="https://www.instagram.com/p/DRUN5BEEU7-/embed/"
+                          title="Kau Yan College’s 2025 scholarship photos on Instagram"
+                          loading="lazy" referrerpolicy="no-referrer"></iframe>
+                </div>
+              </div>
+              <figcaption class="story-source">
+                <a aria-label="Kau Yan College on Instagram" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+                    <circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Kau Yan College<span class="story-platform"> on Instagram</span></span> <svg class="icon story-arrow" aria-hidden="true"><use href="#i-out"></use></svg>
+                </a>
+                <output aria-live="polite"></output>
+                <button type="button" class="story-action story-copy" hidden aria-label="Copy post link" title="Copy post link">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                </button>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         <section class="skills-panel" id="skills">
           <h2 class="section-title">Skills</h2>
           <div class="skill-group">
-            <div class="skill-label">〈/〉 &nbsp; Programming Languages</div>
+            <div class="skill-label"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Programming Languages</div>
             <div class="chips">
               <span class="chip">Python</span><span class="chip">C/C++</span>
               <span class="chip">Java</span><span class="chip">R</span>
@@ -393,7 +649,7 @@
             </div>
           </div>
           <div class="skill-group">
-            <div class="skill-label">⚙ &nbsp; Tools &amp; Technologies</div>
+            <div class="skill-label"><svg class="icon" aria-hidden="true"><use href="#i-tools"></use></svg> Tools &amp; Technologies</div>
             <div class="chips">
               <span class="chip">Git</span><span class="chip">GitHub</span>
               <span class="chip">VS Code</span><span class="chip">Arduino</span>
@@ -401,7 +657,7 @@
             </div>
           </div>
           <div class="skill-group">
-            <div class="skill-label">♟ &nbsp; Soft Skills</div>
+            <div class="skill-label"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg> Soft Skills</div>
             <div class="chips">
               <span class="chip">Logical Thinking</span><span class="chip">Problem Solving</span>
               <span class="chip">Teamwork</span><span class="chip">Communication</span>
@@ -468,27 +724,27 @@
 
         <div class="timeline">
           <!-- 貼在這裏：最新的經歷放最上面 -->
-          <article class="entry">
+          <article class="entry" id="academic-secretary">
             <div class="entry-heading">
               <h3>Academic Secretary</h3>
               <span class="entry-date">Apr 2026 – Present</span>
             </div>
-          
+
             <p>CoveS, The Computer Science and Engineering Students' Society, HKUSTSU, Session 2026-2027</p>
-          
+
             <ul>
               <li>Responsible for all academic activities of the society and department affairs</li>
               <li>Communicate between the CSE department and the society</li>
               <li>Collaborating with other Executive Committee Members to organize activites</li>
             </ul>
-          
+
             <div class="chips">
               <span class="chip">Problem Solving</span>
               <span class="chip">Teamwork</span>
               <span class="chip">Communication</span>
             </div>
           </article>
-          
+
           <article class="entry">
             <div class="entry-heading">
               <h3>HKDSE Course Private Tutor</h3>
@@ -535,49 +791,16 @@
 
         <div class="timeline award-list">
           <!-- 新獎項貼在這裏，最新的放最上面 -->
-          <article class="entry">
+          <article class="entry" id="scholarship-award">
             <div class="entry-heading">
               <h3>Federation of Hong Kong Guangdong Community Organisations Scholarship & Bursary Program 25</h3>
               <span class="entry-date">2025</span>
             </div>
             <p class="result">Scholarship</p>
-            <figure class="scholar-story" id="scholarship-2025" aria-label="2025 scholarship presentation">
-              <div class="story-bar">Featured · Scholarship</div>
-              <div class="story-author">
-                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
-                <div>
-                  <strong>Benson Wong</strong>
-                  <small>Award ceremony · 2025</small>
-                </div>
-                <button type="button" class="story-action story-expand" hidden
-                        aria-controls="scholarship-media" aria-expanded="false"
-                        aria-label="Show full Instagram post" title="Show full Instagram post">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-                </button>
-              </div>
-              <div class="story-stage" id="scholarship-media">
-                <div class="story-window">
-                  <iframe src="https://www.instagram.com/p/DRUN5BEEU7-/embed/"
-                          title="Kau Yan College’s 2025 scholarship photos on Instagram"
-                          loading="lazy" referrerpolicy="no-referrer"></iframe>
-                </div>
-              </div>
-              <figcaption class="story-source">
-                <a aria-label="Kau Yan College on Instagram" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
-                    <circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
-                  </svg>
-                  <span>Kau Yan College<span class="story-platform"> on Instagram</span></span> <span class="story-arrow" aria-hidden="true">↗</span>
-                </a>
-                <output aria-live="polite"></output>
-                <button type="button" class="story-action story-copy" hidden aria-label="Copy post link" title="Copy post link">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-                </button>
-              </figcaption>
-            </figure>
+            <a class="moment-link" href="#scholarship-2025"><svg class="icon" aria-hidden="true"><use href="#i-photo"></use></svg> View ceremony photos</a>
+            <a class="moment-link" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a>
           </article>
-          
+
           <article class="entry">
             <div class="entry-heading">
               <h3>Inno@TaiPo</h3>
@@ -593,17 +816,17 @@
       <aside class="quick-panel" id="contact">
         <h2 class="section-title">Quick Links</h2>
           <div class="quick-links">
-            <a class="quick-link" href="https://github.com/BensonWong1012" target="_blank" rel="noopener noreferrer"><span><strong>◉</strong> &nbsp; GitHub</span><b>›</b></a>
-            <a class="quick-link" href="https://www.linkedin.com/in/benson-wong-b9178a396" target="_blank" rel="noopener noreferrer"><span><strong>in</strong> &nbsp; LinkedIn</span><b>›</b></a>
-            <a class="quick-link" href="mailto:bensonwong1012@outlook.com"><span><strong>✉</strong> &nbsp; Email</span><b>›</b></a>
-            <a class="quick-link" href="Wong_Ho_Yeung_CV.pdf" download><span><strong>⬇</strong> &nbsp; Download CV</span><b>›</b></a>
+            <a class="quick-link" href="https://github.com/BensonWong1012" target="_blank" rel="noopener noreferrer"><span><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a>
+            <a class="quick-link" href="https://www.linkedin.com/in/benson-wong-b9178a396" target="_blank" rel="noopener noreferrer"><span><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg> LinkedIn</span><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a>
+            <a class="quick-link" href="mailto:bensonwong1012@outlook.com"><span><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email</span><svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a>
+            <a class="quick-link" href="Wong_Ho_Yeung_CV.pdf" download><span><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Download CV</span><svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a>
           </div>
       </aside>
     </div>
   </main>
   <section class="container contact-banner">
     <div><h2>Let's Connect</h2><p>Have a project idea or want to talk about technology? Feel free to get in touch.</p></div>
-    <a class="button button-primary" href="mailto:bensonwong1012@outlook.com">✉ Contact Me</a>
+    <a class="button button-primary" href="mailto:bensonwong1012@outlook.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Contact Me</a>
   </section>
   <footer>
     <div class="container footer-inner">
@@ -612,35 +835,108 @@
         <div class="footer-tagline">Building a better future with technology.</div>
       </div>
       <div class="footer-nav">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#home">Home</a><a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#featured">Featured</a>
+        <a href="#skills">Skills</a>
         <a href="#Experience">Experience</a>
         <a href="#awards">Awards</a><a href="#contact">Contact</a>
       </div>
       <div class="socials">
-        <a href="https://github.com/BensonWong1012" aria-label="GitHub" target="_blank" rel="noopener noreferrer">◉</a>
-        <a href="https://www.linkedin.com/in/benson-wong-b9178a396" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
-        <a href="mailto:bensonwong1012@outlook.com" aria-label="Email">✉</a>
+        <a href="https://github.com/BensonWong1012" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg></a>
+        <a href="https://www.linkedin.com/in/benson-wong-b9178a396" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+        <a href="mailto:bensonwong1012@outlook.com" aria-label="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></a>
       </div>
     </div>
   </footer>
 
+  <a class="back-top" href="#home" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"></use></svg></a>
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    function setMenu(open) {
+      navLinks.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    }
+    menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    document.addEventListener('click', event => {
+      if (!menuToggle.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenu(false);
+        menuToggle.focus();
+      }
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    // Scroll Spy：以導覽列下方的閱讀位置決定目前段落。
+    const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"], .footer-nav a[href^="#"]')];
+    const sections = [...navLinks.querySelectorAll('a[href^="#"]')]
+      .map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+    const header = document.querySelector('.site-header');
+    let currentSection;
+    let targetHash = location.hash;
+    let scheduled = false;
+    function updateSection() {
+      scheduled = false;
+      const headerHeight = header.offsetHeight;
+      const line = headerHeight + Math.min(90, innerHeight * .12);
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section;
+      }
+      // 較高的屏幕上，Awards 標題到不了導覽列下方。預留最後一段捲動距離給它。
+      const remaining = document.documentElement.scrollHeight - innerHeight - scrollY;
+      const last = sections[sections.length - 1];
+      if (scrollY > 0 && remaining < Math.min(150, innerHeight * .16)) {
+        if (current !== last) current = sections[sections.length - 2];
+        if (remaining <= 2) current = last;
+        // 兩個連結可能停在相同位置。若訪客剛點選連結，以該目標為準。
+        const target = targetHash && document.getElementById(targetHash.slice(1));
+        if (target) {
+          const top = target.getBoundingClientRect().top;
+          if (top >= headerHeight - 2 && (remaining <= 2 || top <= line)) {
+            current = sections.find(section => section.contains(target)) || current;
+          }
+        }
+      }
+      if (current === currentSection) return;
+      currentSection = current;
+      sectionLinks.forEach(link => {
+        const active = link.hash === '#' + current.id;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
+    }
+    function scheduleUpdate() {
+      if (!scheduled) requestAnimationFrame(updateSection);
+      scheduled = true;
+    }
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      targetHash = link.hash;
+      scheduleUpdate();
     });
+    window.addEventListener('hashchange', () => { targetHash = location.hash; scheduleUpdate(); });
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
+    // 手動捲動後改以實際位置為準。
+    function resumeTracking() {
+      if (!targetHash) return;
+      targetHash = '';
+      scheduleUpdate();
+    }
+    window.addEventListener('wheel', resumeTracking, { passive: true });
+    window.addEventListener('touchmove', resumeTracking, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) resumeTracking();
+    });
+    updateSection();
   </script>
   <script>
     // 按鈕已載入，更新圖標。手動切換只維持到系統下次改變或頁面重載。
@@ -663,10 +959,10 @@
       if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
     }), { threshold: 0.12 });
     document.querySelectorAll('.hero-grid > div, .about-panel, .skills-panel, .quick-panel, #projects, .contact-banner').forEach(el => { el.classList.add('reveal'); revealObserver.observe(el); });
-    const topButton = document.createElement('button');
-    topButton.className = 'back-top'; topButton.textContent = '↑'; topButton.setAttribute('aria-label','Back to top'); document.body.appendChild(topButton);
-    window.addEventListener('scroll', () => topButton.classList.toggle('show', window.scrollY > 400));
-    topButton.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+    const topButton = document.querySelector('.back-top');
+    function showTopButton() { topButton.classList.toggle('show', window.scrollY > 400); }
+    showTopButton();
+    window.addEventListener('scroll', showTopButton, { passive: true });
   </script>
   <script type="module">
     // 只切換相框的大小，不重新載入 Instagram 輪播。
