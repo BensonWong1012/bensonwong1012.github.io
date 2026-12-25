@@ -160,11 +160,11 @@
     .award-list {border-left-color: #cf982d;}
     .award-list .entry::before {background: #cf982d;}
     #awards .section-title::after { background: #cf982d; }
-    /* Featured 共用樣式 */
+    /* Featured、Experience 及 Awards 共用圖卡 */
     .moment {
       --story-bg: #fff; --story-fg: #172b46; --story-muted: #53667e;
       --story-border: #d8e3ee; --story-tint: #f4f8fc; --story-accent: #116b73;
-      max-width: 640px; margin: 20px auto 6px; overflow: hidden; scroll-margin-top: 88px;
+      max-width: 640px; margin: 20px auto 6px; overflow: hidden; overflow: clip; scroll-margin-top: 88px;
       border: 1px solid var(--story-border); border-radius: 20px;
       background: var(--story-bg); color: var(--story-fg);
       box-shadow: 0 12px 36px rgba(6, 20, 39, .1);
@@ -179,6 +179,7 @@
       background: var(--story-tint); border-bottom: 1px solid var(--story-border);
       color: var(--story-muted); font-size: .76rem; font-weight: 600;
     }
+    .story-bar span { margin-right: .28em; }
     .story-bar::before {
       content: ""; position: absolute; left: 16px; width: 10px; height: 10px; border-radius: 50%;
       background: #fa736a; box-shadow: 16px 0 #f3be51, 32px 0 #4ec68a;
@@ -202,8 +203,8 @@
     .story-window { max-width: 432px; margin: auto; overflow: hidden; overflow: clip; position: relative; }
     .story-window::before { content: ""; display: block; padding-top: calc(125% + 214px); }
     .story-window iframe { display: block; border: 0; position: absolute; inset: 0; width: calc(100% + var(--ig-gutter, 0px)); height: 100%; }
-    .scholar-story.photo-view .story-window::before { padding-top: calc(125% - 2px); }
-    .scholar-story.photo-view iframe { top: -55px; height: calc(100% + 216px); }
+    .instagram-post.photo-view .story-window::before { padding-top: calc(125% - 2px); }
+    .instagram-post.photo-view iframe { top: -55px; height: calc(100% + 216px); }
     .story-source { padding-block: 10px; }
     .story-source a { display: inline-flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 600; }
     .story-source a:hover, .story-source .story-arrow { color: var(--story-accent); }
@@ -212,6 +213,7 @@
     .story-source output:not(:empty) + button { margin-left: 0; }
     @media (max-width: 540px) {
       .moment { border-radius: 14px; }
+      .entry .instagram-post { margin-inline: -14px; }
       .story-author, .story-source { gap: 8px; padding: 10px; }
       .story-bar { font-size: .7rem; }
       .story-bar::before { left: 10px; width: 7px; height: 7px; box-shadow: 11px 0 #f3be51, 22px 0 #4ec68a; }
@@ -302,11 +304,9 @@
     .back-top:not(.show) { visibility: hidden; }
     .button-primary { background: #165fca; border-color: #165fca; }
     .contact-banner .button { flex-shrink: 0; white-space: nowrap; }
-    #contact, #academic-secretary, #scholarship-award, #coves-2026 { scroll-margin-top: 84px; }
+    #contact, .entry[id], #coves-2026 { scroll-margin-top: 84px; }
     .moment-link { font-size: .86rem; font-weight: 600; gap: 6px; color: var(--navy); }
     .moment-link:hover, .edu-info a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .entry .moment-link { margin: 8px 12px 0 0; }
-    .entry .result + .moment-link { margin-left: 10px; }
     @media (min-width: 901px) and (max-width: 1010px) {
       .nav-links { font-size: .86rem; gap: 15px; }
     }
@@ -328,7 +328,6 @@
       .contact-banner .button { width: 100%; }
       .footer-nav { padding-right: 26px; }
       .back-top { width: 35px; height: 35px; right: 6px; bottom: 10px; }
-      .entry .result + .moment-link { margin-left: 0; display: flex; width: fit-content; }
     }
 
     /* Education */
@@ -377,6 +376,7 @@
     .coves-title span { font-weight: 550; font-size: .92rem; }
     .moment .story-source a { min-height: 38px; }
     .moment .story-source a .icon { width: 17px; height: 17px; }
+    .story-author a { display: inline-flex; gap: 4px; align-items: center; }
     .story-author a:hover { text-decoration: underline; }
     .moment .story-source .story-arrow { width: 15px; height: 15px; }
     @media (max-width: 840px) {
@@ -599,42 +599,10 @@
               </figcaption>
             </figure>
 
-            <!-- 獎學金貼文沿用原來的網址，Awards 內可連回此處。 -->
-            <figure class="moment scholar-story" id="scholarship-2025" aria-label="2025 scholarship presentation">
-              <div class="story-bar">Featured · Scholarship</div>
-              <div class="story-author">
-                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
-                <div>
-                  <strong>Benson Wong</strong>
-                  <small><a href="#scholarship-award">Award ceremony · 2025 <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></a></small>
-                </div>
-                <button type="button" class="story-action story-expand" hidden
-                        aria-controls="scholarship-media" aria-expanded="false"
-                        aria-label="Show full Instagram post" title="Show full Instagram post">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-                </button>
-              </div>
-              <div class="story-stage" id="scholarship-media">
-                <div class="story-window">
-                  <iframe src="https://www.instagram.com/p/DRUN5BEEU7-/embed/"
-                          title="Kau Yan College’s 2025 scholarship photos on Instagram"
-                          loading="lazy" referrerpolicy="no-referrer"></iframe>
-                </div>
-              </div>
-              <figcaption class="story-source">
-                <a aria-label="Kau Yan College on Instagram" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
-                    <circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
-                  </svg>
-                  <span>Kau Yan College<span class="story-platform"> on Instagram</span></span> <svg class="icon story-arrow" aria-hidden="true"><use href="#i-out"></use></svg>
-                </a>
-                <output aria-live="polite"></output>
-                <button type="button" class="story-action story-copy" hidden aria-label="Copy post link" title="Copy post link">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-                </button>
-              </figcaption>
-            </figure>
+            <!-- 可選：要在 Featured 同時顯示某張圖卡，data-featured-post 填圖卡 id，href 連回原條目。 -->
+            <a class="moment-link" data-featured-post="scholarship-2025" href="#scholarship-award">
+              View scholarship photos <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg>
+            </a>
           </div>
         </section>
 
@@ -719,6 +687,7 @@
               <span class="chip">技能一</span>
               <span class="chip">技能二</span>
             </div>
+            <!-- 如有 IG 貼文，可在這裏加入下方獎學金條目中的 figure，並更換資料。 -->
           </article>
         </template>
 
@@ -786,6 +755,7 @@
             </div>
             <p>獎項名稱及組別</p>
             <p class="result">名次</p>
+            <!-- 如有 IG 貼文，可在這裏加入下方獎學金條目中的 figure，並更換資料。 -->
           </article>
         </template>
 
@@ -797,8 +767,43 @@
               <span class="entry-date">2025</span>
             </div>
             <p class="result">Scholarship</p>
-            <a class="moment-link" href="#scholarship-2025"><svg class="icon" aria-hidden="true"><use href="#i-photo"></use></svg> View ceremony photos</a>
-            <a class="moment-link" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true"><use href="#i-out"></use></svg></a>
+
+            <!-- IG 圖卡：可整段複製 figure 到其他經歷或獎項。換一個獨立 id，更新標題、來源、iframe 的 src 和原帖連結。 -->
+            <figure class="moment instagram-post scholar-story" id="scholarship-2025" aria-label="2025 scholarship presentation">
+              <div class="story-bar"><span>Awards</span> · Scholarship</div>
+              <div class="story-author">
+                <span class="story-avatar"><img src="Benson-desktop.png" alt="" loading="lazy"></span>
+                <div>
+                  <strong>Benson Wong</strong>
+                  <small>Award ceremony · 2025</small>
+                </div>
+                <button type="button" class="story-action story-expand" hidden
+                        aria-expanded="false"
+                        aria-label="Show full Instagram post" title="Show full Instagram post">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+                </button>
+              </div>
+              <div class="story-stage">
+                <div class="story-window">
+                  <iframe src="https://www.instagram.com/p/DRUN5BEEU7-/embed/"
+                          title="Kau Yan College’s 2025 scholarship photos on Instagram"
+                          loading="lazy" referrerpolicy="no-referrer"></iframe>
+                </div>
+              </div>
+              <figcaption class="story-source">
+                <a aria-label="Kau Yan College on Instagram" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+                    <circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span>Kau Yan College<span class="story-platform"> on Instagram</span></span> <svg class="icon story-arrow" aria-hidden="true"><use href="#i-out"></use></svg>
+                </a>
+                <output aria-live="polite"></output>
+                <button type="button" class="story-action story-copy" hidden aria-label="Copy post link" title="Copy post link">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+                </button>
+              </figcaption>
+            </figure>
           </article>
 
           <article class="entry">
@@ -965,56 +970,76 @@
     window.addEventListener('scroll', showTopButton, { passive: true });
   </script>
   <script type="module">
-    // 只切換相框的大小，不重新載入 Instagram 輪播。
-    const story = document.getElementById('scholarship-2025');
-    const expandPost = story.querySelector('.story-expand');
-    const copyPost = story.querySelector('.story-copy');
-    const postLink = story.querySelector('.story-source a');
-    const postStatus = story.querySelector('output');
-    let statusTimer;
-
-    function setPostExpanded(expanded) {
-      story.classList.toggle('photo-view', !expanded);
-      expandPost.setAttribute('aria-expanded', String(expanded));
-      expandPost.title = expanded ? 'Show photos only' : 'Show full Instagram post';
-      expandPost.setAttribute('aria-label', expandPost.title);
-      expandPost.querySelector('path').setAttribute('d', expanded
-        ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5'
-        : 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
-    }
+    // 圖卡本體留在時間軸。只把 Featured 明確選取的貼文也顯示在精選區。
+    document.querySelectorAll('#featured [data-featured-post]').forEach(link => {
+      const post = document.getElementById(link.dataset.featuredPost);
+      if (!post?.classList.contains('instagram-post')) return;
+      const preview = post.cloneNode(true);
+      preview.removeAttribute('id');
+      preview.querySelector('.story-bar span').textContent = 'Featured';
+      const caption = preview.querySelector('.story-author small');
+      const jump = document.createElement('a');
+      jump.href = link.href;
+      jump.append(caption.textContent, ...link.querySelectorAll('svg'));
+      caption.replaceChildren(jump);
+      link.replaceWith(preview);
+    });
 
     // Instagram 會預留垂直捲軸的寬度。兩種模式維持相同的相片寬度，避免翻頁時錯位。
     function sizePost() {
       const gutter = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
-      story.style.setProperty('--ig-gutter', gutter + 'px');
+      document.documentElement.style.setProperty('--ig-gutter', gutter + 'px');
     }
     sizePost();
     window.addEventListener('resize', sizePost);
-    setPostExpanded(false);
-    expandPost.hidden = false;
-    expandPost.addEventListener('click', () => setPostExpanded(story.classList.contains('photo-view')));
-    // 以鍵盤進入貼文時，讓所有 Instagram 操作都可見。
-    story.addEventListener('keydown', event => {
-      if (event.key !== 'Tab') return;
-      if ((event.target === expandPost && !event.shiftKey) || (event.target === postLink && event.shiftKey)) {
-        setPostExpanded(true);
+
+    // 每張圖卡獨立展開、複製連結，不會重新載入或重置其他輪播。
+    document.querySelectorAll('.instagram-post').forEach((story, index) => {
+      const expandPost = story.querySelector('.story-expand');
+      const copyPost = story.querySelector('.story-copy');
+      const postLink = story.querySelector('.story-source a');
+      const postStatus = story.querySelector('output');
+      const stage = story.querySelector('.story-stage');
+      stage.id = 'post-media-' + index;
+      expandPost.setAttribute('aria-controls', stage.id);
+      let statusTimer;
+
+      function setPostExpanded(expanded) {
+        story.classList.toggle('photo-view', !expanded);
+        expandPost.setAttribute('aria-expanded', String(expanded));
+        expandPost.title = expanded ? 'Show photos only' : 'Show full Instagram post';
+        expandPost.setAttribute('aria-label', expandPost.title);
+        expandPost.querySelector('path').setAttribute('d', expanded
+          ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5'
+          : 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+      }
+
+      setPostExpanded(false);
+      expandPost.hidden = false;
+      expandPost.addEventListener('click', () => setPostExpanded(story.classList.contains('photo-view')));
+      // 以鍵盤進入貼文時，讓所有 Instagram 操作都可見。
+      story.addEventListener('keydown', event => {
+        if (event.key !== 'Tab') return;
+        if ((event.target === expandPost && !event.shiftKey) || (event.target === postLink && event.shiftKey)) {
+          setPostExpanded(true);
+        }
+      });
+
+      if (navigator.clipboard?.writeText) {
+        copyPost.hidden = false;
+        copyPost.addEventListener('click', async () => {
+          const url = postLink.href;
+          try {
+            await navigator.clipboard.writeText(url);
+            postStatus.textContent = 'Link copied';
+          } catch {
+            window.prompt('Copy this Instagram link', url);
+          }
+          clearTimeout(statusTimer);
+          statusTimer = setTimeout(() => { postStatus.textContent = ''; }, 2500);
+        });
       }
     });
-
-    if (navigator.clipboard?.writeText) {
-      copyPost.hidden = false;
-      copyPost.addEventListener('click', async () => {
-        const url = postLink.href;
-        try {
-          await navigator.clipboard.writeText(url);
-          postStatus.textContent = 'Link copied';
-        } catch {
-          window.prompt('Copy this Instagram link', url);
-        }
-        clearTimeout(statusTimer);
-        statusTimer = setTimeout(() => { postStatus.textContent = ''; }, 2500);
-      });
-    }
   </script>
 </body>
 </html>
