@@ -162,6 +162,17 @@
     .award-list {border-left-color: #cf982d;}
     .award-list .entry::before {background: #cf982d;}
     #awards .section-title::after { background: #cf982d; }
+    .award-source { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0 10px; font-size: .85rem; color: var(--navy); }
+    .award-source:hover, .award-post summary:hover { text-decoration: underline; }
+    .award-post { margin-top: 8px; max-width: 440px; }
+    .award-post summary { width: fit-content; padding: 5px 0; cursor: pointer; color: var(--navy); font-size: .88rem; font-weight: 600; }
+    .award-post summary::marker { color: #cf982d; }
+    /* The post uses a 4:5 photo with Instagram's header and controls above and below it. */
+    .award-post-frame { position: relative; margin-top: 8px; padding-top: calc(125% + 208px); }
+    .award-post-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
+    @media (max-width: 480px) {
+      .award-source { display: flex; width: fit-content; margin-left: 0; }
+    }
     @media (min-width: 901px) {
       #contact { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 18px 0 0; }
       #contact .quick-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -478,6 +489,17 @@
               <span class="entry-date">2025</span>
             </div>
             <p class="result">Scholarship</p>
+            <a class="award-source" href="https://www.instagram.com/p/DRUN5BEEU7-/" target="_blank" rel="noopener noreferrer">
+              Kau Yan College on Instagram <span aria-hidden="true">↗</span>
+            </a>
+            <details class="award-post">
+              <summary>Preview Instagram post</summary>
+              <div class="award-post-frame">
+                <iframe src="https://www.instagram.com/p/DRUN5BEEU7-/embed/"
+                        title="Kau Yan College’s 2025 scholarship post on Instagram"
+                        loading="lazy" referrerpolicy="no-referrer"></iframe>
+              </div>
+            </details>
           </article>
           
           <article class="entry">
